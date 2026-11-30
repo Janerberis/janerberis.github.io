@@ -178,3 +178,5 @@ dialog {border-radius: 3px}
 
 /* Enzyme evidence project */
 .enzyme-preview img{width:100%;height:auto}.enzyme-scope{font-size:.82em;line-height:1.65;color:#625f58}
+
+.iriday-views{display:grid;gap:18px;margin-bottom:18px}.iriday-views .enlarge img{width:100%;height:auto;max-height:245px;object-fit:contain}

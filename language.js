@@ -175,3 +175,9 @@ Object.assign(portfolioEnglish, {
   "工作台 · 实际运行画面": "Workspace · Live interface",
   "放大工作台任务页": "Enlarge the workspace task page"
 });
+
+Object.assign(portfolioEnglish, {
+  "放大工作台首页": "Enlarge the workspace homepage",
+  "iRi_DAY 工作台首页，包含问候、精力状态选择和进入工作台的入口": "The iRi_DAY homepage, with a greeting, energy choices and an entry point to the workspace",
+  "首页，根据当天精力选择状态，再进入工作台。": "Start on the homepage, choose your energy level and enter the workspace."
+});
