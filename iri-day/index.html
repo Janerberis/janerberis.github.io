@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iRi_DAY · 游戏化个人工作台</title>
+  <meta name="description" content="iRi_DAY — 每日执行 → 每日记录 → 打卡积累 → 周月复盘 → 回到 OS 主线。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M20 8a9 9 0 1 0 4 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 全局导航 -->
+  <nav class="nav ui" id="topNav" aria-label="主导航">
+    <a class="logo" href="#/home" aria-label="iRi_DAY 首页">iRi_DAY</a>
+    <div class="nav-right">
+      <div class="nav-desktop liquid-glass" id="navLinks">
+        <a href="#/home" data-route="home">首页</a>
+        <a href="#/today" data-route="today">今日</a>
+        <a href="#/schedule" data-route="schedule">日程表</a>
+        <a href="#/assets" data-route="assets">资产负债</a>
+        <a href="#/mainline" data-route="mainline">主线</a>
+        <a href="#/side" data-route="side">支线</a>
+        <a href="#/notes" data-route="notes">灵感</a>
+        <a href="#/review" data-route="review">复盘</a>
+        <button class="btn-white" type="button" id="navGetStarted">开始记录</button>
+      </div>
+      <span class="timer-chip" id="timerChip" hidden></span>
+      <button class="icon-btn glass" type="button" id="settingsBtn" aria-label="数据与设置" title="数据与设置">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <button class="hamburger liquid-glass" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menuOverlay">
+        <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 全站模糊背景：同一组 Hero 视频 + 高斯模糊 + 暗色遮罩（z-index 0） -->
+    <div class="bg-blur" id="bgBlur" aria-hidden="true">
+      <video class="video active" autoplay muted loop playsinline preload="auto"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_081127_0992a171-d3c6-4978-8213-0ec5df8b6d63.mp4"></video>
+      <video class="video" autoplay muted loop playsinline preload="auto"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_092026_dd05b805-ea0f-40b2-8c52-332b88502592.mp4"></video>
+      <video class="video" autoplay muted loop playsinline preload="auto"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_081042_df7202bf-bd80-4b2b-bbc6-1f09ba2870e9.mp4"></video>
+      <video class="video" autoplay muted loop playsinline preload="auto"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_080959_4cac5234-3573-464e-a5b7-76b94b8a7d61.mp4"></video>
+    </div>
+
+    <!-- 电影感 Hero（仅首页，背景随今日精力状态切换） -->
+    <section class="hero" id="heroSection" aria-label="iRi_DAY 首页">
+      <div class="video-layer">
+        <video class="video active" autoplay muted loop playsinline preload="auto"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_081127_0992a171-d3c6-4978-8213-0ec5df8b6d63.mp4"></video>
+        <video class="video" autoplay muted loop playsinline preload="auto"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_092026_dd05b805-ea0f-40b2-8c52-332b88502592.mp4"></video>
+        <video class="video" autoplay muted loop playsinline preload="auto"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_081042_df7202bf-bd80-4b2b-bbc6-1f09ba2870e9.mp4"></video>
+        <video class="video" autoplay muted loop playsinline preload="auto"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_080959_4cac5234-3573-464e-a5b7-76b94b8a7d61.mp4"></video>
+      </div>
+
+      <div class="overlay">
+        <img src="https://soft-zoom-63098134.figma.site/_assets/v11/0b4a435b2df2747593c43d7a1c9b4578f7d8d90c.png" alt="" draggable="false" />
+      </div>
+
+      <div class="content" id="heroContent">
+        <div class="hero-center">
+          <h1 id="heroQuoteLine">今天也要好好生活</h1>
+          <div class="hero-quote-source ui" id="heroQuoteSource"></div>
+          <p class="hero-meta ui" id="heroMeta"></p>
+          <div class="hero-energy" id="heroEnergy"></div>
+          <div class="hero-player ui" id="heroPlayer">
+            <div class="spotify-head">
+              <span class="spotify-title">今日歌单 · iRi_DAY</span>
+              <a class="spotify-open" href="https://open.spotify.com/playlist/1B7KYuhZTDFUawiS7C2rt7" target="_blank" rel="noopener">在 Spotify 打开 ↗</a>
+            </div>
+            <iframe src="https://open.spotify.com/embed/playlist/1B7KYuhZTDFUawiS7C2rt7?utm_source=generator&theme=0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy" title="iRi_DAY 今日歌单"></iframe>
+          </div>
+          <button class="hero-cta ui" type="button" id="enterWorkspace">进入个人工作台 ↓</button>
+        </div>
+        <div class="stats ui" id="heroStats" aria-label="今日概览"></div>
+      </div>
+    </section>
+
+    <div id="view" class="view"></div>
+  </main>
+
+  <!-- 快速记录悬浮按钮 -->
+  <button class="fab ui" type="button" id="fabQuick" aria-label="快速记录">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+    <span>快速记录</span>
+  </button>
+
+  <!-- 移动端菜单 -->
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <div class="menu-panel ui">
+      <a href="#/home" data-route="home">首页</a>
+      <a href="#/today" data-route="today">今日</a>
+      <a href="#/schedule" data-route="schedule">日程表</a>
+      <a href="#/assets" data-route="assets">资产负债</a>
+      <a href="#/mainline" data-route="mainline">主线</a>
+      <a href="#/side" data-route="side">支线</a>
+      <a href="#/notes" data-route="notes">灵感</a>
+      <a href="#/review" data-route="review">复盘</a>
+      <button class="btn-white" type="button" id="menuDataBtn">数据与设置</button>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="ui" aria-live="polite"></div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden />
+
+  <script src="js/core.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/task-actions.js"></script>
+  <script src="js/quick-record.js"></script>
+  <script src="js/pages-home.js"></script>
+  <script src="js/pages-today.js"></script>
+  <script src="js/pages-schedule.js"></script>
+  <script src="js/pages-assets.js"></script>
+  <script src="js/pages-mainline.js"></script>
+  <script src="js/pages-side.js"></script>
+  <script src="js/pages-project.js"></script>
+  <script src="js/pages-notes.js"></script>
+  <script src="js/pages-review.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

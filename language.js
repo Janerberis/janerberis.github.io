@@ -140,7 +140,8 @@ const portfolioEnglish = {
   "邮箱": "Email",
   "部署后的公开首页，截图只保留锁屏。": "The public homepage. Only the lock screen is shown.",
   "限定咖啡馆 ↗": "Pop-up café ↗",
-  "限定咖啡馆的手机页面": "The pop-up café on mobile",
+  "限定咖啡馆的手机页面": "The pop-up café on mobile"
+,
 
   "生物 AI 证据核验与评测": "Biology AI: checking evidence and evaluating answers",
   "个人项目 · 酶催化证据工作台": "Personal project · Enzyme Evidence Workbench",
@@ -161,3 +162,16 @@ const portfolioEnglish = {
   "我在找 AI 产品、评测或内容运营相关的实习与工作，也关注 AI 与生物交叉的机会。base 江浙沪或深圳，可远程。有合适的机会，或者想聊聊这里的项目，欢迎给我发邮件。": "I’m looking for internships or roles in AI products, evaluation and content operations, including opportunities at the intersection of AI and biology. I can be based in Shanghai, Jiangsu, Zhejiang or Shenzhen, or work remotely. If you have an opportunity or want to talk about a project here, I’d love to hear from you."
 
 };
+
+Object.assign(portfolioEnglish, {
+  "任务流程设计与 AI 协作开发": "Designing task workflows with AI-assisted development",
+  "个人项目 · iRi_DAY 工作台": "Personal project · iRi_DAY workspace",
+  "我把目标分成主线和支线，再把具体行动放进项目和每日任务里。完成任务可以积累经验，随手记下的睡眠、学习和运动，也能回到周月复盘里一起看。": "I split goals into main quests and side quests, then break them into projects and daily tasks. Completing tasks earns experience. Quick notes on sleep, study and exercise feed into weekly and monthly reviews.",
+  "我负责需求梳理、功能流程和界面取舍，借助 AI 协作实现。做这个工作台时，我关心的不只是记下多少任务，也包括用户今天没什么精力时，还愿不愿意打开它。所以我加了四档精力状态和低负担模式，让画面与使用状态一起调整。": "I defined the requirements, workflows and interface choices, working with AI on implementation. I wanted the workspace to feel usable even on a low-energy day, so I added four energy states and a lighter mode that adjusts the visuals to match.",
+  "从今日任务开始，可以试着完成一项、记一次运动，再到复盘页看记录。数据保存在当前浏览器，设置里支持导入、导出；首次打开使用示例数据。": "Try completing a task, logging some exercise and finding the record in the review page. Data stays in this browser, with JSON import and export in settings. First-time visitors start with sample data.",
+  "工作台「今日」页，集中展示当前任务、项目进度和记录入口。": "The Today page brings together current tasks, project progress and quick recording.",
+  "iRi_DAY 工作台任务页，包含今日任务、项目进度和快速记录入口": "The iRi_DAY Today page with daily tasks, project progress and quick recording",
+  "打开工作台试玩 ↗": "Try the workspace (Chinese) ↗",
+  "工作台 · 实际运行画面": "Workspace · Live interface",
+  "放大工作台任务页": "Enlarge the workspace task page"
+});
